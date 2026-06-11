@@ -30,6 +30,7 @@ class Filters extends BaseFilters
         'honeypot'      => Honeypot::class,
         'invalidchars'  => InvalidChars::class,
         'secureheaders' => SecureHeaders::class,
+        'auth'          => \App\Filters\Auth::class,
         'cors'          => Cors::class,
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
@@ -71,15 +72,13 @@ class Filters extends BaseFilters
      * }
      */
     public array $globals = [
-        'before' => [
-            // 'honeypot',
-            // 'csrf',
-            // 'invalidchars',
-        ],
-        'after' => [
-            // 'honeypot',
-            // 'secureheaders',
-        ],
+    'before' => [
+        // Daftarkan filter auth di sini, tapi beri pengecualian (except)
+        'auth' => ['except' => ['login', 'login/*', 'logout']] 
+    ],
+    'after' => [
+        'toolbar',
+    ],
     ];
 
     /**
